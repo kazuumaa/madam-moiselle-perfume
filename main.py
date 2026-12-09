@@ -48,6 +48,13 @@ def main():
         os.makedirs(folder, exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(text)
+    # Round-trip verification: read the file back and confirm it holds
+    # exactly the recipe we intended to submit, byte for byte.
+    with open(path, encoding="utf-8") as handle:
+        written = handle.read()
+    assert written == text, "entry.txt does not match the recipe"
+    assert 1 <= len(written) <= 280, "entry.txt outside the 1-280 gate"
+    print(f"wrote {len(written)} chars to {path} (verified)")
 
 
 if __name__ == "__main__":
